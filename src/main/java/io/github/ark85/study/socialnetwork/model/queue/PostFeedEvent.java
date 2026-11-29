@@ -11,6 +11,6 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PostFeedEvent {
-    UUID userId;
-    Post post;
+    private UUID userId;
+    private Post post;
 }

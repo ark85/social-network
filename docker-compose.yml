@@ -56,6 +56,7 @@ x-backend-common: &backend-common
     RABBIT_STOMP_PORT: 61613
 
     SOCIAL_NETWORK_DIALOGS_URL: ${SOCIAL_NETWORK_DIALOGS_URL}
+    SOCIAL_NETWORK_COUNTERS_URL: ${SOCIAL_NETWORK_COUNTERS_URL}
 
   depends_on:
     haproxy:
@@ -68,6 +69,7 @@ x-backend-common: &backend-common
   networks:
     - social_network
     - dialogs
+    - counters
 
 services:
   etcd:
@@ -413,3 +415,6 @@ networks:
   dialogs:
     external: true
     name: dialogs
+  counters:
+    external: true
+    name: counters
