@@ -10,6 +10,6 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PostEvent {
-    PostEventType postEventType;
-    UUID authorId;
+    private PostEventType postEventType;
+    private UUID authorId;
 }

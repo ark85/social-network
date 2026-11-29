@@ -47,3 +47,10 @@ Need to create external network `dialogs`:
 * Call `docker network create dialogs`
 * Start `social-network-dialogs`, then start this project with [How to start](#how-to-start)
   * `up` recreates `backend` when the network or `SOCIAL_NETWORK_DIALOGS_URL` changed
+
+## How to work with social-network-counters
+
+Need to create external network `counters`:
+* Call `docker network create counters`
+* Start `social-network-counters`, then start this project with [How to start](#how-to-start)
+  * `up` recreates `backend` when the network or `SOCIAL_NETWORK_COUNTERS_URL` changed

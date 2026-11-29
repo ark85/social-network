@@ -20,4 +20,7 @@ public interface DialogClient {
     @GetMapping("/dialog/{userId}/list")
     List<DialogMessageGetResponse> getMessages(
             @PathVariable UUID userId, @RequestHeader("Authorization") String authorization);
+
+    @PostMapping("/dialog/{userId}/read")
+    void readMessages(@PathVariable UUID userId, @RequestHeader("Authorization") String authorization);
 }

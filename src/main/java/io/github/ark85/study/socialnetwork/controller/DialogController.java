@@ -8,7 +8,6 @@ import io.github.ark85.study.socialnetwork.service.UserService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,5 +36,14 @@ public class DialogController {
     public ResponseEntity<List<DialogMessageGetResponse>> getMessages(
             @PathVariable UUID userId, @RequestHeader("Authorization") String authorization) {
         return ResponseEntity.ok(dialogClient.getMessages(userId, authorization));
+    }
+
+    @PostMapping(path = "/{userId}/read")
+    public ResponseEntity<Void> readMessages(
+            @PathVariable UUID userId, @RequestHeader("Authorization") String authorization) {
+        // checks if toUser exists
+        userService.getUserById(userId);
+        dialogClient.readMessages(userId, authorization);
+        return ResponseEntity.ok().build();
     }
 }
