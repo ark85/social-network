@@ -1,5 +1,6 @@
 package io.github.ark85.study.socialnetwork.controller;
 
+import feign.FeignException;
 import io.github.ark85.study.socialnetwork.exception.PostNotFoundException;
 import io.github.ark85.study.socialnetwork.model.api.response.ErrorResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -7,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -25,6 +27,18 @@ public class SocialNetworkApplicationExceptionsHandler {
                         HttpStatus.INTERNAL_SERVER_ERROR.name(),
                         "Internal server error"
                 ));
+    }
+
+    @ExceptionHandler({
+            MethodArgumentNotValidException.class,
+            FeignException.BadRequest.class
+    })
+    public ResponseEntity<ErrorResponse> handleBadRequestException(Exception ex) {
+        ErrorResponse errorResponse = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.name(),
+                "Can't read request."
+        );
+        return ResponseEntity.badRequest().body(errorResponse);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
