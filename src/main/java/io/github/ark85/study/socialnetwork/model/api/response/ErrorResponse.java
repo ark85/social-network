@@ -8,6 +8,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ErrorResponse {
-    String statusName;
-    String message;
+    private String statusName;
+    private String message;
 }

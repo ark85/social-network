@@ -10,5 +10,5 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PostCreateResponse {
-    UUID id;
+    private UUID id;
 }
